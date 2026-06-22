@@ -1,4 +1,4 @@
-export type AuditAction = 'CARBON_RECORD' | 'POINT_EXCHANGE' | 'CHARITY_DONATION';
+export type AuditAction = 'CARBON_RECORD' | 'POINT_EXCHANGE' | 'CHARITY_DONATION' | 'WASTE_CLASSIFY' | 'RECYCLING_RECORD';
 
 export interface AuditLogEntry {
   operator: string;

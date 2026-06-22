@@ -2,6 +2,7 @@ import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
 import { WasteType } from '@/constants/enums';
 import { createWasteMock } from '@/mock/wasteMock';
+import { recordAuditLog } from '@/utils/audit-log';
 import { toMonth } from '@/utils/format';
 import type { WasteCompliance, WasteStats } from '@/types/waste';
 
@@ -33,12 +34,22 @@ export const useWasteStore = defineStore('waste', () => {
     [...complianceByLocation.value].sort((a, b) => b.rate - a.rate).map((item) => ({ name: item.location, value: item.rate, extra: '达标率' }))
   );
 
+  function addStat(record: WasteStats): void {
+    stats.value.unshift(record);
+    recordAuditLog({
+      operator: record.collectorId,
+      action: 'WASTE_CLASSIFY',
+      detail: record
+    });
+  }
+
   return {
     stats,
     complianceByLocation,
     monthlyTrend,
     typeShare,
-    communityRank
+    communityRank,
+    addStat
   };
 });
 

@@ -26,6 +26,7 @@
         <section class="panel"><h2>个人碳足迹</h2><CarbonGauge :value="realtimeAmount" :target="targetProgress" /></section>
         <section class="panel"><h2>垃圾分类联动</h2><WastePieChart :data="typeShare" /></section>
         <section class="panel"><h2>分类碳足迹</h2><RecyclingBarChart :labels="categoryLabels" :values="categoryValues" /></section>
+        <section class="panel wide"><QuickEntryPanel /></section>
       </div>
     </section>
   </ScreenAdapter>
@@ -40,6 +41,7 @@ import RecyclingBarChart from '@/components/charts/RecyclingBarChart.vue';
 import TrendLine from '@/components/charts/TrendLine.vue';
 import WastePieChart from '@/components/charts/WastePieChart.vue';
 import DataCard from '@/components/common/DataCard.vue';
+import QuickEntryPanel from '@/components/common/QuickEntryPanel.vue';
 import ScreenAdapter from '@/components/common/ScreenAdapter.vue';
 import { CarbonCategoryLabel } from '@/constants/enums';
 import { useCarbonData } from '@/hooks/useCarbonData';

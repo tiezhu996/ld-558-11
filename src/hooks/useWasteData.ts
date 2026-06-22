@@ -3,6 +3,11 @@ import { useWasteStore } from '@/stores/wasteStore';
 
 export function useWasteData() {
   const store = useWasteStore();
-  return storeToRefs(store);
+  const refs = storeToRefs(store);
+
+  return {
+    ...refs,
+    addStat: store.addStat
+  };
 }
 
